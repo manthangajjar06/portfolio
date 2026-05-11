@@ -340,7 +340,19 @@ function ExperienceItem({ icon, role, company, period, bullets }) {
 function Contact() {
   const [form, setForm] = useState({ name:"", email:"", message:"" });
   const [sent, setSent] = useState(false);
-  const handleSubmit = () => { setSent(true); setTimeout(() => { setSent(false); setForm({ name:"", email:"", message:"" }); }, 3000); };
+  const handleSubmit = () => {
+  if (!form.name || !form.email || !form.message) {
+    alert("Please fill in all fields.");
+    return;
+  }
+  const subject = encodeURIComponent(`Portfolio Contact from ${form.name}`);
+  const body = encodeURIComponent(
+    `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
+  );
+  window.open(`mailto:manthangajjar06@gmail.com?subject=${subject}&body=${body}`);
+  setSent(true);
+  setTimeout(() => { setSent(false); setForm({ name:"", email:"", message:"" }); }, 3000);
+};
   const inputStyle = { background:COLORS.surface, border:`1px solid ${COLORS.border}`, borderRadius:4, padding:"12px 16px", color:COLORS.text, fontFamily:"'Outfit',sans-serif", fontSize:"0.9rem", outline:"none", width:"100%", transition:"border-color 0.2s" };
   return (
     <section id="contact" style={{ padding:"96px 48px", maxWidth:1200, margin:"0 auto" }}>
